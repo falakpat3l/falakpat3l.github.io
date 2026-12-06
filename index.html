@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vsYKVplxRCgmAtEWNq1EsQojcMPyT7WSKe7kZ8Qd0QU=' 'sha256-ZAUijKXu+qFl1kuCVuz6xkNM1PC2s7s+LhK1RG7DaiQ=' 'sha256-7Fx5t6ALI7iHp16ztjFfaWVD5VBuwyuhB1PhvjHkZPU=' 'sha256-9Qd1Db1QGJTNDHsk49EToiXqXT6uoBvBRqfkrG7lxXA='; style-src 'sha256-LgzZCnkMc9iCc8BnHbmsoPE3dKvhVZjY5QiH1wRut04='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vsYKVplxRCgmAtEWNq1EsQojcMPyT7WSKe7kZ8Qd0QU=' 'sha256-ZAUijKXu+qFl1kuCVuz6xkNM1PC2s7s+LhK1RG7DaiQ=' 'sha256-7Fx5t6ALI7iHp16ztjFfaWVD5VBuwyuhB1PhvjHkZPU=' 'sha256-9Qd1Db1QGJTNDHsk49EToiXqXT6uoBvBRqfkrG7lxXA='; style-src 'sha256-kgiAdA9FTvdkF2i/Zw9oSrbczw0l3tqmWRMx/b/wYjA='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Falak Ameesh Patel</title>
 <meta name="description" content="Falak Ameesh Patel: pharmacist and medical device engineer in Bharuch, Gujarat. Small offline health apps, and StrideMate, a walking-assist exoskeleton.">
@@ -156,7 +156,8 @@ dl.specs dt{font:12px/1.9 "JetBrains Mono",monospace;color:var(--muted);padding-
 .status-note{font:12px/1.7 "JetBrains Mono",monospace;color:var(--muted);border-left:2px solid var(--warm);padding:2px 0 2px 12px;margin:0 0 22px}
 
 /* ---------- Projects: three cards, then a short list ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 40px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 40px}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.card .pic{aspect-ratio:16/10}}
 .card{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow)}
 .card .pic{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--surface);border-bottom:1px solid var(--line)}
 .card .pic img{height:88%;width:auto;max-width:90%;object-fit:contain;display:block;border-radius:10px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
