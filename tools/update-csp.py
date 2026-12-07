@@ -8,13 +8,13 @@ from the site folder:
 
     python3 tools/update-csp.py
 
-It rewrites the fingerprints in index.html and 404.html. With --check it only
+It rewrites the fingerprints in index.html, 404.html and stridemate/index.html. With --check it only
 reports whether they are up to date (exit code 1 if not).
 """
 import base64, hashlib, re, sys
 from pathlib import Path
 
-PAGES = ["index.html", "404.html"]
+PAGES = ["index.html", "404.html", "stridemate/index.html"]
 SITE = Path(__file__).resolve().parent.parent
 
 SCRIPT = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S | re.I)
