@@ -2,7 +2,7 @@
 
 My portfolio site. No build step: GitHub Pages serves the files as they are. The home page is `index.html`, and StrideMate has its own page at `stridemate/index.html` (falakpatel.com/stridemate).
 
-The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading and headings, IBM Plex Mono for small labels, hairline rules, and a faint grid behind the top of each page. On the home page a pulse line draws itself under my name: two heartbeats that turn into walking steps (medicine first, then the machine). The logo is the Gujarati letter ફ (pha), my initial, turned on its side. It is used only as the browser tab icon, not on the page.
+The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading and headings, IBM Plex Mono for small labels, hairline rules, and a faint grid behind the top of each page. On the home page a pulse line draws itself under my name: two heartbeats that turn into walking steps (medicine first, then the machine). The logo is the Gujarati letter ફ (pha), my initial, turned on its side. It is drawn from the GNU FreeSerif letter, with the first stroke lengthened into a strand and the middle stroke shortened. It is used only as the browser tab icon, not on the page.
 
 ## Files
 
