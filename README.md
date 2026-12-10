@@ -2,7 +2,7 @@
 
 My portfolio site. No build step: GitHub Pages serves the files as they are. The home page is `index.html`, and StrideMate has its own page at `stridemate/index.html` (falakpatel.com/stridemate).
 
-The look: chart paper. Atkinson Hyperlegible Next for reading (a typeface the Braille Institute made for low-vision readers), Atkinson Hyperlegible Mono for small labels, hairline rules, and a faint grid behind the top of each page. On the home page a pulse line draws itself under my name: two heartbeats that turn into walking steps (medicine first, then the machine). The logo is the Gujarati letter ફ (pha), my initial, turned on its side. It is used only as the browser tab icon, not on the page.
+The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading and headings, IBM Plex Mono for small labels, hairline rules, and a faint grid behind the top of each page. On the home page a pulse line draws itself under my name: two heartbeats that turn into walking steps (medicine first, then the machine). The logo is the Gujarati letter ફ (pha), my initial, turned on its side. It is used only as the browser tab icon, not on the page.
 
 ## Files
 
@@ -16,7 +16,7 @@ The look: chart paper. Atkinson Hyperlegible Next for reading (a typeface the Br
 | `assets/site.js` | The theme switch, the photo fallback and the phone menu |
 | `assets/privacy.css` | The plain style for the app privacy pages |
 | `privacy/` | Privacy policies for Pill and BP Log and dinacharya (not linked, hidden from search) |
-| `fonts/` | Atkinson Hyperlegible Next and Mono, cut down to Latin letters (woff2), with their OFL licence files. No Google Fonts call |
+| `fonts/` | Cormorant Garamond and IBM Plex Mono, cut down to Latin letters (woff2), with their OFL licence files. No Google Fonts call |
 | `projects/` | Project pictures (the three project cards use `padachar-home.jpg`, `anukalpa.jpg` and `device-class.jpg`) |
 | `me.jpg` | Profile photo (square). If it is missing, the initials FP show instead |
 | `og.png` | The picture shown when the link is shared (1200 x 630) |
