@@ -1,52 +1,33 @@
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PRqFPqsbOwU0z6m8e0NMbysOI37gkEbQ/qYeG21aa/k='; style-src 'sha256-m5Jr1lJrssBb5F7sQww8152HPsk4xOEUC4UueRTmpbg='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'none'; media-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin">
 <title>Page not found | Falak Ameesh Patel</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" id="theme-color" content="#f3f7f6">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-// Use the same colour theme as the main page (night, paper or clinic).
-(function () {
-  var t = null;
-  try { t = localStorage.getItem("theme"); } catch (e) {}
-  if (t === "dark") t = "night";
-  if (t === "light") t = "paper";
-  if (t !== "night" && t !== "paper" && t !== "clinic") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "paper" : "night";
-  document.documentElement.dataset.theme = t;
-})();
-</script>
-<style>
-@font-face{font-family:"Libre Baskerville";src:url(/fonts/libre-baskerville.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
-:root,:root[data-theme=night]{color-scheme:dark;--bg:#050505;--line2:#2a2a2a;--fg:#ededed;--muted:#9e9e9e;--accent:#8ab4f8}
-:root[data-theme=paper]{color-scheme:light;--bg:#f4efe4;--line2:#cbbfa8;--fg:#1d1a15;--muted:#5d5548;--accent:#1f4a8a}
-:root[data-theme=clinic]{color-scheme:light;--bg:#f6f9f9;--line2:#bfced1;--fg:#0e1b21;--muted:#4b5d64;--accent:#0b6b63}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.75 "Libre Baskerville","Times New Roman",Times,serif;
-display:flex;align-items:center;justify-content:center;padding:32px 16px;text-align:center}
-.code{font:12.5px "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.04em;margin:0 0 10px}
-h1{font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 14px}
-p{margin:0 0 24px;color:var(--muted)}
-a{display:inline-block;font:12.5px "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--fg);text-decoration:none;
-border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
-a:hover{border-color:var(--accent);color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-</style>
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<main>
-<p class="code">404</p>
-<h1>This page is not here.</h1>
-<p>The link may be old, or the address may have a typo.</p>
-<a href="/">falakpatel.com</a>
+<main class="wrap lost">
+<p class="kicker">Error 404</p>
+<h1>No signal at this address.</h1>
+<div class="trace" aria-hidden="true">
+<svg viewBox="0 0 1000 120" focusable="false">
+<path class="line" pathLength="1" d="M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984"/>
+<circle class="ring" cx="984" cy="78" r="5"/>
+<circle class="dot" cx="984" cy="78" r="5"/>
+</svg>
+</div>
+<p>The link may be old, or the address may have a typo. The rest of the site is still here.</p>
+<p><a class="home" href="/">Back to falakpatel.com</a></p>
 </main>
 </body>
 </html>
