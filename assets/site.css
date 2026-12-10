@@ -99,9 +99,12 @@ h1{font-weight:600;font-size:clamp(58px,12vw,140px);line-height:.92;letter-spaci
 /* The pulse: a heartbeat that turns into walking steps */
 .trace{margin:26px 0 8px}
 .trace svg{display:block;width:100%;height:auto;overflow:visible}
-.trace .line{fill:none;stroke:var(--signal);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
+.trace .line{fill:none;stroke:url(#pulse-ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
 stroke-dasharray:1;stroke-dashoffset:0;animation:sweep 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
 .trace .base{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 6}
+/* The line is green on the medicine side and turns orange on the machine side */
+.trace .ink-a{stop-color:var(--accent)}
+.trace .ink-b{stop-color:var(--signal)}
 .trace .head{display:none}
 .trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:arrive 5.4s ease-out .2s infinite both}
 .trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 5.4s ease-out .2s infinite both}
@@ -110,18 +113,18 @@ stroke-dasharray:1;stroke-dashoffset:0;animation:sweep 5.4s cubic-bezier(.45,.05
 @keyframes arrive{0%,52%{opacity:.3;transform:scale(1)}56%{opacity:1;transform:scale(1.6)}63%{transform:scale(1)}90%{opacity:1}100%{opacity:.3}}
 @keyframes ring{0%,54%{opacity:0;transform:scale(1)}55%{opacity:.8;transform:scale(1)}78%,100%{opacity:0;transform:scale(3.6)}}
 /* A bright head that rides the tip of the line while it draws */
-@keyframes head{0%{offset-distance:0%;opacity:1}55%{offset-distance:100%;opacity:1}56%,100%{offset-distance:100%;opacity:0}}
+@keyframes head{0%{offset-distance:0%;opacity:1;color:var(--accent)}22%{color:var(--accent)}32%{color:var(--signal)}55%{offset-distance:100%;opacity:1;color:var(--signal)}56%,100%{offset-distance:100%;opacity:0}}
 @supports (offset-path:path("M0 0")){
-  .trace .head{display:block;fill:var(--signal);offset-rotate:0deg;filter:drop-shadow(0 0 6px var(--signal));
+  .trace .head{display:block;fill:currentColor;color:var(--accent);offset-rotate:0deg;filter:drop-shadow(0 0 6px currentColor);
   animation:head 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
   .hero .trace .head{offset-path:path("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 H984")}
   .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984")}
 }
 .trace-labels{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 34px}
+.trace-labels span:first-child{color:var(--accent)}
 .trace-labels span:last-child{color:var(--signal)}
 
 .lede{font-size:clamp(23px,2.8vw,28px);line-height:1.38;max-width:780px;margin:0 0 30px}
-.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--accent) 26%,transparent) 60%);padding:0 2px}
 .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 30px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .creds>div{padding:14px 18px 14px 0}
 .creds>div+div{padding-left:18px;border-left:1px solid var(--line)}
@@ -232,6 +235,8 @@ ul.more li>a:first-child:hover{color:var(--accent)}
 /* ---------- Centred layout: everything sits on the middle line of the page ---------- */
 .hero{text-align:center}
 .kicker{justify-content:center}
+.kicker.top-photo{flex-direction:column;gap:16px}
+.kicker.top-photo .photo{width:96px;height:96px;border-radius:22px}
 .lede{margin-left:auto;margin-right:auto}
 .creds{max-width:880px;margin-left:auto;margin-right:auto}
 .creds>div,.creds>div+div{padding:14px 18px}
@@ -279,6 +284,7 @@ ul.more{margin-left:auto;margin-right:auto}
   body{font-size:19px}
   .kicker{font-size:11px;gap:12px}
   .photo{width:48px;height:48px;border-radius:12px}
+  .kicker.top-photo .photo{width:80px;height:80px;border-radius:18px}
   .tbtn .tname{display:none}
   .tbtn{padding:4px}
   .rq,.callout{padding:18px 18px 6px}
