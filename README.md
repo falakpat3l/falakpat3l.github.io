@@ -35,7 +35,7 @@ Two themes: **light** (cool clinic white with teal) and **dark** (near-black wit
 
 **Edit text.** Change it in `index.html`, then preview.
 
-**Add a project.** For a main project, copy one of the three `<article class="card">` blocks in the Projects section and put its picture in `projects/`. For anything smaller, add one line to the "More code" list.
+**Add a project.** For a main project, copy one of the three `<article class="card">` blocks in the Projects section and put its picture in `projects/`. For anything smaller, add one line to the "Also built" list.
 
 **Change the look.** Edit `assets/site.css`. Never put `<style>`, `style="..."`, `<script>` code or `onclick="..."` into a page: the security policy blocks them. Put styles in the CSS file and scripts in `assets/site.js`.
 

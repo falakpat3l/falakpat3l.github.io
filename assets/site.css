@@ -100,14 +100,23 @@ h1{font-weight:600;font-size:clamp(58px,12vw,140px);line-height:.92;letter-spaci
 .trace{margin:26px 0 8px}
 .trace svg{display:block;width:100%;height:auto;overflow:visible}
 .trace .line{fill:none;stroke:var(--signal);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
-stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.6s cubic-bezier(.45,.05,.3,1) .2s both}
+stroke-dasharray:1;stroke-dashoffset:0;animation:sweep 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
 .trace .base{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 6}
-.trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:appear .3s 2.7s both,beat 1.6s 3s ease-in-out infinite}
-.trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 1.6s 3s ease-out infinite}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes appear{from{opacity:0}to{opacity:1}}
-@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.35)}24%{transform:scale(1)}}
-@keyframes ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.2)}}
+.trace .head{display:none}
+.trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:arrive 5.4s ease-out .2s infinite both}
+.trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 5.4s ease-out .2s infinite both}
+/* The line draws in, holds, then wipes away from the left, like a monitor, and starts again */
+@keyframes sweep{0%{stroke-dashoffset:1}55%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes arrive{0%,52%{opacity:.3;transform:scale(1)}56%{opacity:1;transform:scale(1.6)}63%{transform:scale(1)}90%{opacity:1}100%{opacity:.3}}
+@keyframes ring{0%,54%{opacity:0;transform:scale(1)}55%{opacity:.8;transform:scale(1)}78%,100%{opacity:0;transform:scale(3.6)}}
+/* A bright head that rides the tip of the line while it draws */
+@keyframes head{0%{offset-distance:0%;opacity:1}55%{offset-distance:100%;opacity:1}56%,100%{offset-distance:100%;opacity:0}}
+@supports (offset-path:path("M0 0")){
+  .trace .head{display:block;fill:var(--signal);offset-rotate:0deg;filter:drop-shadow(0 0 6px var(--signal));
+  animation:head 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
+  .hero .trace .head{offset-path:path("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 H984")}
+  .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984")}
+}
 .trace-labels{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 34px}
 .trace-labels span:last-child{color:var(--signal)}
 
@@ -216,10 +225,35 @@ ul.more li>a:first-child:hover{color:var(--accent)}
 .lost{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 .lost h1{font-size:clamp(40px,8vw,84px);margin:0 0 10px}
 .lost .trace{margin:28px 0 10px}
-.lost .line{animation-duration:1.6s}
 .lost p{color:var(--muted);max-width:520px}
 .lost .home{display:inline-block;font:12.5px "Plex Mono",monospace;color:var(--bg);background:var(--fg);text-decoration:none;border-radius:8px;padding:9px 16px;margin-top:8px}
 .lost .home:hover{background:var(--accent);color:var(--on-accent)}
+
+/* ---------- Centred layout: everything sits on the middle line of the page ---------- */
+.hero{text-align:center}
+.kicker{justify-content:center}
+.lede{margin-left:auto;margin-right:auto}
+.creds{max-width:880px;margin-left:auto;margin-right:auto}
+.creds>div,.creds>div+div{padding:14px 18px}
+.contact{justify-content:center}
+.sec>h2{justify-content:center;text-align:center}
+.sec>h2::before{content:"";flex:1;height:1px;background:var(--line2);align-self:center;margin-right:6px}
+.sec>div{margin-left:auto;margin-right:auto;text-align:center}
+.sec#projects>div{max-width:none}
+.rq,.callout{text-align:center}
+.rq::before,.callout::before{left:50%;top:-2px;bottom:auto;width:72px;height:3px;border-radius:0 0 3px 3px;transform:translateX(-50%)}
+ul.plain li{padding-left:0}
+ul.plain li::before{position:static;display:block;margin:0 auto 10px;width:24px}
+.card{text-align:center}
+.plinks{justify-content:center}
+ul.more{margin-left:auto;margin-right:auto}
+.tiles{text-align:center}
+.foot{text-align:center}
+.foot-row{justify-content:center}
+.hero .fig{margin-left:auto;margin-right:auto}
+.specs{text-align:left}
+.lost{align-items:center;text-align:center}
+.lost p{margin-left:auto;margin-right:auto}
 
 /* ---------- Narrow screens ---------- */
 @media (max-width:900px){
@@ -256,6 +290,7 @@ ul.more li>a:first-child:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .trace .head{display:none!important}
 }
 
 /* ---------- Printing: dark ink on white paper, without the moving parts ---------- */
