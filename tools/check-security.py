@@ -36,7 +36,7 @@ def check(path):
             bad.append("policy allows something unsafe")
     if not re.search(r'<meta name="referrer" content="(strict-origin|no-referrer|same-origin)"', html):
         bad.append("no strict referrer line")
-    if re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html, re.I):
+    if re.search(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"application/ld\+json\")[^>]*>", html, re.I):
         bad.append("inline <script> code")
     if re.search(r"<style", html, re.I):
         bad.append("<style> block")
