@@ -1,0 +1,300 @@
+# Falak Patel: full site text
+
+The text of every page on https://falakpatel.com, for AI assistants and search tools. A short summary with links is at https://falakpatel.com/llms.txt.
+
+---
+
+## Home (https://falakpatel.com/)
+
+Pharmacist & medical device engineer
+
+## Falak Patel
+
+I make small health tools that work offline and keep your data on your phone, and I designed StrideMate, a walking-assist exoskeleton. I study why working medical devices stall before they reach patients.
+
+M.Tech: Medical Device Innovation, IIT Hyderabad
+B.Pharm: SPPU, and a registered pharmacist
+Based in: Bharuch, Gujarat
+- email (mailto:falakpat3l@gmail.com)
+- linkedin (https://www.linkedin.com/in/falak-pat3l/)
+- scholar (https://scholar.google.com/citations?user=s6-Bs10AAAAJ)
+- orcid (https://orcid.org/0009-0008-0047-3082)
+- github (https://github.com/falakpat3l)
+- linktree (https://linktr.ee/falakpatel)
+### About
+
+I build assistive medical hardware, and I am interested in why so little of it reaches patients. The device is rarely the hard part. The path from a working prototype to something a health system will actually buy and use is where most of these projects stop, including mine.
+
+What I want to research
+
+What evidence do a small device team, a regulator and a hospital buyer each expect, and when?
+
+They expect different things at different stages, and small teams often find this out late. I want to follow devices from prototype to purchase, in India and one other country, by interviewing the people involved.
+
+### Projects
+#### padachar
+
+Offline step and food tracker for Android. It counts steps with the phone's own sensor and keeps everything on the phone: no internet permission, no account, no ads.
+
+v0.8.0, in closed testing on Google Play.
+
+Source (https://github.com/falakpat3l/padachar)
+Download (https://github.com/falakpat3l/padachar/releases)
+Details (https://falakpatel.com/projects/padachar/)
+
+#### anukalpa
+
+Type an Indian medicine brand or a salt and see the generic name to ask for, plus other brands with the same salts, in India, the US, Canada and the EU.
+
+Built from official public lists. Works offline and sends nothing anywhere.
+
+Open the app (https://falakpatel.com/anukalpa/)
+Source (https://github.com/falakpat3l/anukalpa)
+Details (https://falakpatel.com/projects/anukalpa/)
+
+#### Device Class Finder
+
+Answer a few plain questions and see which risk class (A, B, C or D) a medical device likely falls in under India's Medical Device Rules, 2017.
+
+Gives the reason and the licensing authority. Guidance only, not regulatory advice.
+
+Open the app (https://falakpatel.com/device-class/)
+Source (https://github.com/falakpat3l/device-class)
+Details (https://falakpatel.com/projects/device-class/)
+
+#### Also built
+- aushadhi-drishti (https://falakpatel.com/aushadhi-drishti/) An open map of medicine access across India's 776 districts, built only from public data. Source (https://github.com/falakpat3l/aushadhi-drishti) work in progress
+- QR and NFC in trials (https://falakpatel.com/qr-nfc-clinical-trials/) My B.Pharm thesis app: QR labels and NFC tags for recording dosing events, offline in the browser. Source (https://github.com/falakpat3l/qr-nfc-clinical-trials) 2023
+- StrideMate firmware (https://github.com/falakpat3l/stridemate-exoskeleton) Firmware for the two ESP32 controllers and the Wi-Fi dashboard that run the exoskeleton. v1.4.0, final
+- exo-telemetry-tunnel (https://github.com/falakpat3l/exo-telemetry-tunnel) A read-only live gait dashboard for StrideMate: stride time, cadence and left/right asymmetry. v1.1.1, final
+- ink-health-watch (https://github.com/falakpat3l/ink-health-watch) An open-source e-paper watch on the ESP32-S3 for steps, walking cadence and reminders. early prototype
+- persona-pipeline (https://github.com/falakpat3l/persona-pipeline) Turns a one-line topic into an image, caption and alt text, with a vision model checking each image. v1.1.2
+
+Everything else is on GitHub (https://github.com/falakpat3l).
+
+### StrideMate
+
+A wearable lower-limb assistive exoskeleton. My M.Tech thesis at IIT Hyderabad, 2025-26, supervised by Prof. Safvan Palathingal (https://iith.ac.in/mae/safvan/) and Prof. Renu John (https://iith.ac.in/bme/renujohn/).
+
+M.Tech thesis, completed 2026. Firmware v1.4.0, gait dashboard v1.1.0 (final), CAD files under CC BY-NC-SA 4.0.
+
+The design problem came from a month of clinical immersion at Kamineni Hospital, L.B. Nagar, in December 2024: orthopaedic and neurology wards, most working days, around 180 hours in total. Patients recovering from stroke or orthopaedic injury depend on a model that does not scale: one physiotherapist, a few patients per session, and no record of what happens between visits.
+
+Two ESP32 controllers read a distance sensor on the shin and motion sensors on the leg, and add torque during the swing phase. A browser dashboard logs gait data the whole time.
+
+- Mass: under 4 kg
+- Assistive torque, lateral: 8 to 10 N·m
+- Target price, against ₹5 to 60 lakh for imports: ₹40,000
+- Under India's Medical Devices Rules 2017: Class B
+
+What stopped it
+
+It did not reach patients. Clinicians and buyers asked whether patients would be better off with it, and whether that was worth paying for. I had built a working device and mapped its regulatory pathway. I had not planned for that kind of evidence.
+
+The IP sits with IIT Hyderabad under institute policy. What evidence each of them expects, and when, is what I want to study next.
+
+The full StrideMate story (https://falakpatel.com/stridemate/): the problem, the design, the software and what stopped it.
+
+Code: stridemate-exoskeleton (https://github.com/falakpat3l/stridemate-exoskeleton) and exo-telemetry-tunnel (https://github.com/falakpat3l/exo-telemetry-tunnel). CAD files: Stridemate_3D_files_IITH (https://github.com/falakpat3l/Stridemate_3D_files_IITH) (CC BY-NC-SA 4.0).
+
+### Other work
+- Transtibial and hip prostheses. Below-knee prosthesis assembly and hip joint geometry, modelled in Fusion 360.
+- Third Thumb. A 3-D printed extra digit, built to see how quickly someone learns to control a limb they did not grow.
+- Exoskeleton subassemblies. Motor housings, hip joints and sensor mounts, designed around parts available in India.
+
+The CAD files for all of these are in Stridemate_3D_files_IITH (https://github.com/falakpat3l/Stridemate_3D_files_IITH).
+
+### Writing
+-
+2026
+StrideMate: Wearable Lower-Limb Assistive Exoskeleton (https://scholar.google.com/citations?view_op=view_citation&hl=en&user=s6-Bs10AAAAJ&citation_for_view=s6-Bs10AAAAJ:qjMakFHDy7sC)
+M.Tech thesis. FA Patel. Indian Institute of Technology, Hyderabad
+-
+2023
+Application of QR Codes and Near-Field Communication Technology in Clinical Trials (https://scholar.google.com/citations?view_op=view_citation&hl=en&user=s6-Bs10AAAAJ&citation_for_view=s6-Bs10AAAAJ:UeHWp8X0CEIC)
+B.Pharm project report. FA Patel. Dr. D. Y. Patil College of Pharmacy, Akurdi (Affiliated to SPPU, formerly Pune University)
+
+More on Google Scholar (https://scholar.google.com/citations?user=s6-Bs10AAAAJ&hl=en).
+
+### Background
+
+Biodesign, clinical immersion, device standards and regulation, and IP at IIT Hyderabad. Biostatistics and research methodology, and pharmaceutical jurisprudence, at SPPU. Before that, regulatory affairs training (practice documentation on approval pathways for devices), quality assurance under GMP, and market research using surveys and focus groups.
+
+---
+
+## StrideMate (https://falakpatel.com/stridemate/)
+
+← falakpatel.com (https://falakpatel.com/)
+
+## StrideMate
+
+A wearable lower-limb exoskeleton that adds a push to each step, for people relearning to walk after a stroke or an orthopaedic injury. It worked. It did not reach patients.
+
+M.Tech thesis, IIT Hyderabad, 2025-26. Research prototype, not a medical device.
+
+Supervised by Prof. Safvan Palathingal (https://iith.ac.in/mae/safvan/) and Prof. Renu John (https://iith.ac.in/bme/renujohn/).
+
+One of StrideMate's 3D-printed parts, from the CAD files.
+### The problem
+
+The design problem came from a month of clinical immersion at Kamineni Hospital, L.B. Nagar, in December 2024: orthopaedic and neurology wards, most working days, around 180 hours in total.
+
+Patients recovering from stroke or orthopaedic injury depend on a model that does not scale: one physiotherapist, a few patients per session, and no record of what happens between visits.
+
+Imported exoskeletons cost ₹5 to 60 lakh. The question was whether something under ₹40,000 could do enough of the job.
+
+### The design
+
+Each leg has its own controller. A distance sensor on the shin reads a number that changes as the leg swings. The firmware works out how fast it is changing, and when the leg is swinging fast enough, a motor adds torque in the same direction during the swing phase.
+
+The two boards talk over Wi-Fi, and the right leg serves a dashboard to a phone: live data, assist strength, sensitivity and a STOP button. No app and no internet needed.
+
+-
+Controllers
+Two ESP32 boards, one per leg, linked over Wi-Fi
+-
+Sensing
+A VL53L1X time-of-flight sensor and an MPU6050 motion sensor on each leg
+-
+Motors
+Windshield-wiper DC motors with H-bridge drivers
+-
+Frame
+CNC-machined aluminium thigh links and 3D-printed housings
+-
+Safety
+Motors start switched off, a STOP button, and a watchdog on the control loop
+
+I did the product, the clinical research and the mechanical design. B Dileep Kumar wrote the original electronics and firmware.
+
+### The numbers
+- Mass: under 4 kg
+- Assistive torque, lateral: 8 to 10 N·m
+- Target price, against ₹5 to 60 lakh for imports: ₹40,000
+- Under India's Medical Devices Rules 2017: Class B
+### The software
+
+After the project I specified a clean-up of the firmware, with security and safety fixes and a rebuilt left-leg program, and a separate gait dashboard. Both are public.
+
+The dashboard reads the exoskeleton's live data and works out stride time, cadence, stride-time variability and left/right asymmetry. It can share a session on a secure link so a clinician can watch from anywhere, and it cannot send any command back to the device.
+
+The cleaned-up firmware compiles, but it has not been re-tested on the device, which stayed at IIT Hyderabad.
+
+The gait dashboard in demo mode, which runs without the hardware.
+### What stopped it
+
+It did not reach patients
+
+Clinicians and buyers asked whether patients would be better off with it, and whether that was worth paying for. I had built a working device and mapped its regulatory pathway. I had not planned for that kind of evidence.
+
+The IP sits with IIT Hyderabad under institute policy. What evidence each of them expects, and when, is what I want to study next.
+
+### Code and files
+- stridemate-exoskeleton (https://github.com/falakpat3l/stridemate-exoskeleton) Firmware for the two ESP32 controllers and the phone dashboard. v1.4.0, final
+- exo-telemetry-tunnel (https://github.com/falakpat3l/exo-telemetry-tunnel) The read-only gait dashboard. Runs with no hardware in demo mode. v1.1.1, final
+- Stridemate_3D_files_IITH (https://github.com/falakpat3l/Stridemate_3D_files_IITH) The parts as Fusion 360, STEP and STL files, ready to print. CC BY-NC-SA 4.0
+
+The code is under the PolyForm Noncommercial licence: free for research and teaching, not for commercial use.
+
+---
+
+## padachar (https://falakpatel.com/projects/padachar/)
+
+← All projects (https://falakpatel.com/#projects)
+
+## padachar
+
+An offline step and food tracker for Android. No internet permission, no account, no ads. Everything stays on your phone.
+
+In testing on Google Play. The name means walking on foot.
+
+Download (APK) (https://github.com/falakpat3l/padachar/releases)
+Source (https://github.com/falakpat3l/padachar)
+
+### Why it exists
+
+Most step trackers ask for an account and keep your health data on their servers. padachar does neither. It counts steps with the phone's own step sensor, and the app has no internet permission at all, so nothing can leave the phone.
+
+It also logs food the way people in India eat: common Indian dishes are built in, and it shows calories eaten against calories burned.
+
+### What it does
+- Steps, distance and active calories from the phone's step sensor, with walking and running minutes.
+- Week, month and year charts with daily averages; days that reached the goal stand out.
+- Food log with common Indian dishes, eaten versus burned, and an optional daily food goal.
+- Home screen widget from 1x1 to 2x2, showing steps, distance or calorie deficit.
+- Cycle tracking, off by default: log periods and symptoms and see the next one estimated.
+- Backup to a file, and import from Google Fit through Health Connect.
+Home
+Activity
+Food
+### How it is built
+
+Kotlin and Jetpack Compose, with Glance for the widget, Room for the database and DataStore for settings. It runs on Android 8 and later and targets Android 16. Black theme with an accent colour you pick.
+
+Health data stays in the app's private storage on the phone. Uninstalling the app deletes it.
+
+---
+
+## anukalpa (https://falakpatel.com/projects/anukalpa/)
+
+← All projects (https://falakpatel.com/#projects)
+
+## anukalpa
+
+Type a medicine brand or a salt and see the generic name to ask for, plus other brands with the same salts and strength, in India, the US, Canada and the EU.
+
+Free on the web and Android. The name means an alternative, in Sanskrit.
+
+Open the app (https://falakpatel.com/anukalpa/)
+Source (https://github.com/falakpat3l/anukalpa)
+
+### Why it exists
+
+In India the same salt is sold under many brand names at very different prices. Knowing the generic name, the salts and strength, lets you ask a pharmacist for any brand with the same medicine, including the cheaper generic one.
+
+As a pharmacist I wanted a tool that answers that in one search, without an account or ads, and without sending what you searched anywhere.
+
+### What it does
+- Over 160,000 medicines: about 93,000 from India, 57,000 from the US, 10,800 from Canada and 1,500 from the EU.
+- Search by brand or salt, in one country or all; generic names match across countries.
+- Works offline: the Android app always, the website after the first visit.
+- Share a result as a link, and see your last few searches, kept only on your device.
+Searching a brand
+### Where the data comes from
+
+Only official public lists: the Drug Information Service Bundle from C-DAC and NRCeS for India (CC BY 4.0), the US FDA NDC directory, Health Canada's Drug Product Database and the European Medicines Agency's medicines list.
+
+There is no server. Every data file is checked against its fingerprint before use, and names are always shown as plain text, never run as code.
+
+For information only. Do not change or stop a medicine without asking your doctor or pharmacist.
+
+---
+
+## Device Class Finder (https://falakpatel.com/projects/device-class/)
+
+← All projects (https://falakpatel.com/#projects)
+
+## Device Class Finder
+
+Answer a few plain questions and see which risk class, A, B, C or D, a medical device likely falls in under India's Medical Device Rules, 2017.
+
+Free on the web and Android. Guidance only, not regulatory advice.
+
+Open the app (https://falakpatel.com/device-class/)
+Source (https://github.com/falakpat3l/device-class)
+
+### Why it exists
+
+In India, a medical device's risk class decides which licence it needs and who grants it: classes A and B go to the state licensing authority, classes C and D to the central one at CDSCO. Small teams often find out late, after the design is fixed.
+
+I built StrideMate, a Class B device, and wanted a quick first answer that anyone on a team can get in a minute.
+
+### What it does
+- Plain questions that follow the risk-based rules in the First Schedule of the Medical Device Rules, 2017, which are based on the international GHTF model.
+- The likely class with its reason, the licensing authority, and every answer you gave.
+- Copy the result as text, or print a clean one-page summary with the date.
+- Works offline, with no sign-up and nothing sent anywhere.
+A question
+### Please note
+
+This is a first guide, not regulatory advice. Always check the official rules and CDSCO's published classification lists before relying on a result.

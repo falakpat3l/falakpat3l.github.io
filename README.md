@@ -21,8 +21,10 @@ The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading 
 | `me.jpg` | Profile photo (square). If it is missing, the initials FP show instead |
 | `og.png` | The picture shown when the link is shared (1200 x 630) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The tab and home-screen icons (the logo) |
+| `llms.txt`, `llms-full.txt` | Plain-text versions of the site for AI assistants and AI search (ChatGPT, Claude, Gemini, Perplexity). `llms.txt` is a short summary with links; `llms-full.txt` is the text of every page, rebuilt from the pages. Update both when the site's facts change |
+| `e46c5de5b1c474f21e72634b88a7b1c0.txt` | IndexNow key: lets the site tell Bing and other search engines about new or changed pages straight away. Keep it |
 | `.well-known/security.txt` | Tells people how to report a security problem with the site |
-| `robots.txt`, `sitemap.xml` | Tell search engines which pages the site has |
+| `robots.txt`, `sitemap.xml` | Tell search engines and AI crawlers they are welcome, and which pages the site has |
 | `tools/check-security.py` | Checks every page keeps the security rules (see Security below) |
 | `CNAME` | Points the site at falakpatel.com. Don't change it |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
