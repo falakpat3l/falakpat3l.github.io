@@ -96,29 +96,38 @@ background:var(--surface);border:1px solid var(--line2);box-shadow:0 0 0 3px var
 .photo .ini{font:600 22px "Cormorant",serif;letter-spacing:.02em;color:var(--fg);text-transform:none}
 h1{font-weight:600;font-size:clamp(58px,12vw,140px);line-height:.92;letter-spacing:-.02em;margin:0 0 6px}
 
-/* The pulse: a heartbeat that turns into walking steps */
-.trace{margin:26px 0 8px}
+/* The pulse: a heartbeat that turns into walking steps.
+   It runs like a hospital monitor that never stops: a bright pen writes the line from left to right,
+   and just ahead of the pen a small gap clears the last pass. When the pen reaches the end it starts
+   again at the left, so the line is always moving and never goes blank. */
+.trace{margin:26px 0 8px;--t:5s}
+.lost .trace{--t:3.5s}
 .trace svg{display:block;width:100%;height:auto;overflow:visible}
 .trace .line{fill:none;stroke:url(#pulse-ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
-stroke-dasharray:1;stroke-dashoffset:0;animation:sweep 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
+stroke-dasharray:1 2;stroke-dashoffset:0;animation:pen var(--t) linear infinite}
+.trace .line.old{animation-name:tail}
 .trace .base{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 6}
 /* The line is green on the medicine side and turns orange on the machine side */
 .trace .ink-a{stop-color:var(--accent)}
 .trace .ink-b{stop-color:var(--signal)}
 .trace .head{display:none}
-.trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:arrive 5.4s ease-out .2s infinite both}
-.trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 5.4s ease-out .2s infinite both}
-/* The line draws in, holds, then wipes away from the left, like a monitor, and starts again */
-@keyframes sweep{0%{stroke-dashoffset:1}55%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
-@keyframes arrive{0%,52%{opacity:.3;transform:scale(1)}56%{opacity:1;transform:scale(1.6)}63%{transform:scale(1)}90%{opacity:1}100%{opacity:.3}}
-@keyframes ring{0%,54%{opacity:0;transform:scale(1)}55%{opacity:.8;transform:scale(1)}78%,100%{opacity:0;transform:scale(3.6)}}
-/* A bright head that rides the tip of the line while it draws */
-@keyframes head{0%{offset-distance:0%;opacity:1;color:var(--accent)}22%{color:var(--accent)}32%{color:var(--signal)}55%{offset-distance:100%;opacity:1;color:var(--signal)}56%,100%{offset-distance:100%;opacity:0}}
+.trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:arrive var(--t) ease-out infinite}
+.trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring var(--t) ease-out infinite}
+/* The new pass, from the start up to the pen */
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* The last pass, from just ahead of the pen to the end */
+@keyframes tail{from{stroke-dashoffset:-.03}to{stroke-dashoffset:-1.03}}
+/* The end dot pulses each time the pen reaches it */
+@keyframes arrive{0%{transform:scale(1.6)}12%,100%{transform:scale(1)}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}30%,100%{opacity:0;transform:scale(3.6)}}
+/* A bright head rides the pen, green on the heartbeats and orange on the steps */
+@keyframes head{0%{offset-distance:0%;color:var(--accent)}46%{color:var(--accent)}54%{color:var(--signal)}100%{offset-distance:100%;color:var(--signal)}}
+@keyframes head-lost{0%{offset-distance:0%;color:var(--accent)}52%{color:var(--accent)}61%{color:var(--signal)}100%{offset-distance:100%;color:var(--signal)}}
 @supports (offset-path:path("M0 0")){
   .trace .head{display:block;fill:currentColor;color:var(--accent);offset-rotate:0deg;filter:drop-shadow(0 0 6px currentColor);
-  animation:head 5.4s cubic-bezier(.45,.05,.3,1) .2s infinite both}
+  animation:head var(--t) linear infinite}
   .hero .trace .head{offset-path:path("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 H984")}
-  .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984")}
+  .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984");animation-name:head-lost}
 }
 .trace-labels{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 34px}
 .trace-labels span:first-child{color:var(--accent)}
