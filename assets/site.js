@@ -85,7 +85,7 @@
 
   function shape(W, lost, left) {
     // left: where the text column starts, in drawing units
-    var end = W - 16, d = "M0 78", split, pos;
+    var end = W, d = "M0 78", split, pos;
     if (lost) {
       split = left + 90;
       d += " H" + split.toFixed(1) + BEAT + " H" + end.toFixed(1);
@@ -121,11 +121,11 @@
     var lost = !!trace.closest(".lost");
     var grad = svg.querySelector("linearGradient");
     var stops = grad.querySelectorAll("stop");
-    var base = svg.querySelector(".base"), dot = svg.querySelector(".dot"), ring = svg.querySelector(".ring");
+    var base = svg.querySelector(".base");
     var headA = svg.querySelector(".head");
     var headB = headA.cloneNode(false);
     headA.classList.add("ha"); headB.classList.add("hb");
-    svg.insertBefore(headB, ring);
+    svg.appendChild(headB);
     trace.classList.add("live");
     var running = [], lastW = "";
 
@@ -147,7 +147,6 @@
       stops[2].setAttribute("offset", (s.b / W).toFixed(4));
       if (base) base.setAttribute("x2", W.toFixed(1));
       lines.forEach(function (l) { l.setAttribute("d", s.d); l.style.strokeWidth = (3 / unit).toFixed(2); });
-      [dot, ring].forEach(function (c) { c.setAttribute("cx", (W - 16).toFixed(1)); });
       var path = "path(\"" + s.d + "\")";
       headA.style.offsetPath = path; headB.style.offsetPath = path;
 
@@ -163,8 +162,6 @@
       go(lines[1], [{strokeDashoffset: -0.03}, {strokeDashoffset: -1.03}]);
       go(headA, [{offsetDistance: "0%", opacity: 1}, {opacity: 1, offset: fa}, {opacity: 0, offset: fb}, {offsetDistance: "100%", opacity: 0}]);
       go(headB, [{offsetDistance: "0%", opacity: 0}, {opacity: 0, offset: fa}, {opacity: 1, offset: fb}, {offsetDistance: "100%", opacity: 1}]);
-      go(dot, [{transform: "scale(1.6)"}, {transform: "scale(1)", offset: Math.min(0.12, 700 / t)}, {transform: "scale(1)"}]);
-      go(ring, [{opacity: 0.8, transform: "scale(1)"}, {opacity: 0, transform: "scale(3.6)", offset: Math.min(0.3, 1600 / t)}, {opacity: 0, transform: "scale(3.6)"}]);
       var now = document.timeline.currentTime;
       running.forEach(function (a) { a.startTime = now; });
     }

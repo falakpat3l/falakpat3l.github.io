@@ -111,28 +111,23 @@ stroke-dasharray:1 2;stroke-dashoffset:0;animation:pen var(--t) linear infinite}
 .trace .ink-a{stop-color:var(--accent)}
 .trace .ink-b{stop-color:var(--signal)}
 .trace .head{display:none}
-.trace .dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:arrive var(--t) ease-out infinite}
-.trace .ring{fill:none;stroke:var(--signal);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring var(--t) ease-out infinite}
 /* The new pass, from the start up to the pen */
 @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 /* The last pass, from just ahead of the pen to the end */
 @keyframes tail{from{stroke-dashoffset:-.03}to{stroke-dashoffset:-1.03}}
-/* The end dot pulses each time the pen reaches it */
-@keyframes arrive{0%{transform:scale(1.6)}12%,100%{transform:scale(1)}}
-@keyframes ring{0%{opacity:.8;transform:scale(1)}30%,100%{opacity:0;transform:scale(3.6)}}
 /* A bright head rides the pen, green on the heartbeats and orange on the steps */
 @keyframes head{0%{offset-distance:0%;color:var(--accent)}46%{color:var(--accent)}54%{color:var(--signal)}100%{offset-distance:100%;color:var(--signal)}}
 @keyframes head-lost{0%{offset-distance:0%;color:var(--accent)}52%{color:var(--accent)}61%{color:var(--signal)}100%{offset-distance:100%;color:var(--signal)}}
 @supports (offset-path:path("M0 0")){
   .trace .head{display:block;fill:currentColor;color:var(--accent);offset-rotate:0deg;filter:drop-shadow(0 0 6px currentColor);
   animation:head var(--t) linear infinite}
-  .hero .trace .head{offset-path:path("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 H984")}
-  .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H984");animation-name:head-lost}
+  .hero .trace .head{offset-path:path("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 H1000")}
+  .lost .trace .head{offset-path:path("M0 78 H90 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H1000");animation-name:head-lost}
 }
 /* With scripts on, the line runs across the whole screen, from one edge to the other */
 .trace.live{width:100vw;margin-left:calc(50% - 50vw)}
 .lost .trace.live{margin-left:0;margin-right:0}
-.trace.live .line,.trace.live .dot,.trace.live .ring,.trace.live .head{animation:none}
+.trace.live .line,.trace.live .head{animation:none}
 .trace.live .head.ha{color:var(--accent)}
 .trace.live .head.hb{color:var(--signal);opacity:0}
 .trace-labels{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 34px}
@@ -327,7 +322,7 @@ ul.more{margin-left:auto;margin-right:auto}
   --bg:#fff;--surface:#f3f3f3;--raise:#fff;--line:#ddd;--line2:#ccc;
   --fg:#111;--muted:#444;--dim:#777;--accent:#0a6b62;--on-accent:#fff;--signal:#b03a26;--grid:transparent;--grid2:transparent}
   body{font-size:11pt;transition:none}
-  .top,.skip,.drawer,.trace .dot,.trace .ring{display:none!important}
+  .top,.skip,.drawer{display:none!important}
   .trace .line{animation:none}
   .hero{padding:0 0 24px}
   .hero::before{display:none}
