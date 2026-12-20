@@ -72,4 +72,101 @@
       if (wide.addEventListener) wide.addEventListener("change", function () { if (wide.matches) setOpen(false); });
     }
   }
+
+  // ---------- The pulse line, edge to edge ----------
+  // The line in the page is drawn for the text column. Here it is rebuilt to run across the
+  // whole screen: more heartbeats and more steps on a wider screen, at the same size as before.
+  // A pen writes it from left to right without stopping, like a hospital monitor.
+  var NS = "http://www.w3.org/2000/svg";
+  var BEAT = " q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0";
+  var BEAT_W = 153, BEAT_GAP = 70, STEP_UP = 44, STEP_DOWN = 46, SPEED = 360;
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function shape(W, lost, left) {
+    // left: where the text column starts, in drawing units
+    var end = W - 16, d = "M0 78", split, pos;
+    if (lost) {
+      split = left + 90;
+      d += " H" + split.toFixed(1) + BEAT + " H" + end.toFixed(1);
+      return {d: d, a: split - 40, b: split + BEAT_W + 60};
+    }
+    split = W * 0.52;
+    // Spread the heartbeats evenly across the left part of the screen
+    var region = split - 40;
+    var n = Math.max(1, Math.floor(region / (BEAT_W + BEAT_GAP)));
+    var gap = (region - n * BEAT_W) / n;
+    pos = 20 + gap / 2;
+    for (var i = 0; i < n; i++) {
+      d += " H" + pos.toFixed(1) + BEAT;
+      pos += BEAT_W + gap;
+    }
+    var from = split, room = end - 40 - from;
+    var m = Math.max(1, Math.floor(room / (STEP_UP + STEP_DOWN)));
+    d += " H" + from.toFixed(1);
+    for (var j = 0; j < m; j++) d += " v-34 h" + STEP_UP + " v34 h" + STEP_DOWN;
+    d += " H" + end.toFixed(1);
+    return {d: d, a: split - 80, b: split + 20};
+  }
+
+  function fractionAt(path, L, x) {
+    for (var i = 0; i <= 400; i++) if (path.getPointAtLength(L * i / 400).x >= x) return i / 400;
+    return 1;
+  }
+
+  document.querySelectorAll(".trace").forEach(function (trace) {
+    var svg = trace.querySelector("svg");
+    var lines = svg ? svg.querySelectorAll(".line") : [];
+    if (!svg || lines.length < 2 || !svg.animate) return;
+    var lost = !!trace.closest(".lost");
+    var grad = svg.querySelector("linearGradient");
+    var stops = grad.querySelectorAll("stop");
+    var base = svg.querySelector(".base"), dot = svg.querySelector(".dot"), ring = svg.querySelector(".ring");
+    var headA = svg.querySelector(".head");
+    var headB = headA.cloneNode(false);
+    headA.classList.add("ha"); headB.classList.add("hb");
+    svg.insertBefore(headB, ring);
+    trace.classList.add("live");
+    var running = [], lastW = 0;
+
+    function build() {
+      var vw = document.documentElement.clientWidth;
+      var col = trace.parentElement.getBoundingClientRect();
+      if (Math.abs(vw - lastW) < 2) return;
+      lastW = vw;
+      var unit = Math.min(col.width, 1000) / 1000;
+      var W = vw / unit;
+      var s = shape(W, lost, col.left / unit);
+      svg.setAttribute("viewBox", "0 0 " + W.toFixed(1) + " 120");
+      grad.setAttribute("x2", W.toFixed(1));
+      stops[1].setAttribute("offset", (s.a / W).toFixed(4));
+      stops[2].setAttribute("offset", (s.b / W).toFixed(4));
+      if (base) base.setAttribute("x2", W.toFixed(1));
+      lines.forEach(function (l) { l.setAttribute("d", s.d); });
+      [dot, ring].forEach(function (c) { c.setAttribute("cx", (W - 16).toFixed(1)); });
+      var path = "path(\"" + s.d + "\")";
+      headA.style.offsetPath = path; headB.style.offsetPath = path;
+
+      running.forEach(function (a) { a.cancel(); });
+      running = [];
+      if (still) return;
+      var L = lines[0].getTotalLength();
+      var t = L / SPEED * 1000;
+      var fa = fractionAt(lines[0], L, s.a), fb = fractionAt(lines[0], L, s.b);
+      var loop = {duration: t, iterations: Infinity, easing: "linear"};
+      var go = function (el, frames, opts) { running.push(el.animate(frames, opts || loop)); };
+      go(lines[0], [{strokeDashoffset: 1}, {strokeDashoffset: 0}]);
+      go(lines[1], [{strokeDashoffset: -0.03}, {strokeDashoffset: -1.03}]);
+      go(headA, [{offsetDistance: "0%", opacity: 1}, {opacity: 1, offset: fa}, {opacity: 0, offset: fb}, {offsetDistance: "100%", opacity: 0}]);
+      go(headB, [{offsetDistance: "0%", opacity: 0}, {opacity: 0, offset: fa}, {opacity: 1, offset: fb}, {offsetDistance: "100%", opacity: 1}]);
+      go(dot, [{transform: "scale(1.6)"}, {transform: "scale(1)", offset: Math.min(0.12, 700 / t)}, {transform: "scale(1)"}]);
+      go(ring, [{opacity: 0.8, transform: "scale(1)"}, {opacity: 0, transform: "scale(3.6)", offset: Math.min(0.3, 1600 / t)}, {opacity: 0, transform: "scale(3.6)"}]);
+      var now = document.timeline.currentTime;
+      running.forEach(function (a) { a.startTime = now; });
+    }
+
+    build();
+    var wait;
+    window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(build, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; build(); });
+  });
 })();
