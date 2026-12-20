@@ -78,8 +78,9 @@
   // whole screen: more heartbeats and more steps on a wider screen, at the same size as before.
   // A pen writes it from left to right without stopping, like a hospital monitor.
   var NS = "http://www.w3.org/2000/svg";
-  var BEAT = " q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0";
-  var BEAT_W = 153, BEAT_GAP = 70, STEP_UP = 44, STEP_DOWN = 46, SPEED = 360;
+  // Heartbeats and steps are drawn narrower than they are tall, so a screen fits several of each
+  var BEAT = " q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0";
+  var BEAT_W = 76.5, STEP_UP = 26, STEP_DOWN = 28, SPEED = 300;
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function shape(W, lost, left) {
@@ -92,20 +93,20 @@
     }
     split = W * 0.52;
     // Spread the heartbeats evenly across the left part of the screen
-    var region = split - 40;
-    var n = Math.max(1, Math.floor(region / (BEAT_W + BEAT_GAP)));
+    var region = split - 10;
+    var n = Math.max(1, Math.floor(region / (BEAT_W * 1.25)));
     var gap = (region - n * BEAT_W) / n;
-    pos = 20 + gap / 2;
+    pos = 5 + gap / 2;
     for (var i = 0; i < n; i++) {
       d += " H" + pos.toFixed(1) + BEAT;
       pos += BEAT_W + gap;
     }
-    var from = split, room = end - 40 - from;
+    var from = split + 6, room = end - 30 - from;
     var m = Math.max(1, Math.floor(room / (STEP_UP + STEP_DOWN)));
     d += " H" + from.toFixed(1);
-    for (var j = 0; j < m; j++) d += " v-34 h" + STEP_UP + " v34 h" + STEP_DOWN;
+    for (var j = 0; j < m; j++) d += " v-46 h" + STEP_UP + " v46 h" + STEP_DOWN;
     d += " H" + end.toFixed(1);
-    return {d: d, a: split - 80, b: split + 20};
+    return {d: d, a: split - 12, b: split + 10};
   }
 
   function fractionAt(path, L, x) {
@@ -126,14 +127,18 @@
     headA.classList.add("ha"); headB.classList.add("hb");
     svg.insertBefore(headB, ring);
     trace.classList.add("live");
-    var running = [], lastW = 0;
+    var running = [], lastW = "";
 
     function build() {
       var vw = document.documentElement.clientWidth;
       var col = trace.parentElement.getBoundingClientRect();
-      if (Math.abs(vw - lastW) < 2) return;
-      lastW = vw;
-      var unit = Math.min(col.width, 1000) / 1000;
+      var key = String(vw); // only a width change rebuilds it, so a phone hiding its address bar does not restart the line
+      if (key === lastW) return;
+      lastW = key;
+      // Big, like a bedside monitor: about a fifth of the screen's height, and never squashed on a phone
+      var vh = window.innerHeight;
+      var tall = Math.max(lost ? 90 : 110, Math.min(vw * 0.3, vh * 0.22, 230));
+      var unit = tall / 120;
       var W = vw / unit;
       var s = shape(W, lost, col.left / unit);
       svg.setAttribute("viewBox", "0 0 " + W.toFixed(1) + " 120");
@@ -141,7 +146,7 @@
       stops[1].setAttribute("offset", (s.a / W).toFixed(4));
       stops[2].setAttribute("offset", (s.b / W).toFixed(4));
       if (base) base.setAttribute("x2", W.toFixed(1));
-      lines.forEach(function (l) { l.setAttribute("d", s.d); });
+      lines.forEach(function (l) { l.setAttribute("d", s.d); l.style.strokeWidth = (3 / unit).toFixed(2); });
       [dot, ring].forEach(function (c) { c.setAttribute("cx", (W - 16).toFixed(1)); });
       var path = "path(\"" + s.d + "\")";
       headA.style.offsetPath = path; headB.style.offsetPath = path;
@@ -167,6 +172,6 @@
     build();
     var wait;
     window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(build, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; build(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = ""; build(); });
   });
 })();
