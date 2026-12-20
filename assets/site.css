@@ -100,7 +100,7 @@ h1{font-weight:600;font-size:clamp(58px,12vw,140px);line-height:.92;letter-spaci
    It runs like a hospital monitor that never stops: a bright pen writes the line from left to right,
    and just ahead of the pen a small gap clears the last pass. When the pen reaches the end it starts
    again at the left, so the line is always moving and never goes blank. */
-.trace{margin:26px 0 8px;--t:5s}
+.trace{margin:26px 0 34px;--t:5s}
 .lost .trace{--t:3.5s}
 .trace svg{display:block;width:100%;height:auto;overflow:visible}
 .trace .line{fill:none;stroke:url(#pulse-ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
