@@ -63,7 +63,7 @@ Source (https://github.com/falakpat3l/device-class)
 Details (https://falakpatel.com/projects/device-class/)
 
 #### Also built
-- aushadhi-drishti (https://falakpatel.com/aushadhi-drishti/) An open map of medicine access across India's 776 districts, built only from public data. Source (https://github.com/falakpat3l/aushadhi-drishti) work in progress
+- Svaparnum (https://falakpatel.com/svaparnum/) Where the world's medicine goes, and where it doesn't reach: an open map built only from public data. Source (https://github.com/falakpat3l/svaparnum) v3.0, web
 - QR and NFC in trials (https://falakpatel.com/qr-nfc-clinical-trials/) My B.Pharm thesis app: QR labels and NFC tags for recording dosing events, offline in the browser. Source (https://github.com/falakpat3l/qr-nfc-clinical-trials) 2023
 - StrideMate firmware (https://github.com/falakpat3l/stridemate-exoskeleton) Firmware for the two ESP32 controllers and the Wi-Fi dashboard that run the exoskeleton. v1.4.0, final
 - exo-telemetry-tunnel (https://github.com/falakpat3l/exo-telemetry-tunnel) A read-only live gait dashboard for StrideMate: stride time, cadence and left/right asymmetry. v1.1.1, final
