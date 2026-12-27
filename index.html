@@ -29,7 +29,7 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "@id": "https://falakpatel.com/#falak", "name": "Falak Patel", "alternateName": "Falak Ameesh Patel", "url": "https://falakpatel.com/", "image": "https://falakpatel.com/me.jpg", "jobTitle": "Pharmacist and medical device engineer", "description": "Pharmacist and medical device engineer. Builds small offline health tools and designed StrideMate, a walking-assist exoskeleton.", "address": {"@type": "PostalAddress", "addressLocality": "Bharuch", "addressRegion": "Gujarat", "addressCountry": "IN"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Hyderabad", "sameAs": "https://www.iith.ac.in/"}, {"@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University", "sameAs": "https://www.unipune.ac.in/"}], "hasCredential": [{"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "M.Tech, Medical Device Innovation"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "B.Pharm"}], "knowsAbout": ["Medical devices", "Pharmacy", "Medical device regulation in India", "Exoskeletons", "Digital health", "Android apps"], "knowsLanguage": ["English", "Hindi", "Gujarati", "Marathi"], "sameAs": ["https://www.linkedin.com/in/falak-pat3l/", "https://scholar.google.com/citations?user=s6-Bs10AAAAJ", "https://orcid.org/0009-0008-0047-3082", "https://github.com/falakpat3l", "https://linktr.ee/falakpatel"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Falak Patel", "url": "https://falakpatel.com/", "author": {"@id": "https://falakpatel.com/#falak"}}]</script>
 <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=5"></script>
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <script src="/assets/site.js?v=10" defer></script>
 </head>
 <body>
@@ -53,6 +53,7 @@
 <a href="#background">Background</a>
 <a href="#contact">Contact</a></div>
 <div><h3>Projects</h3>
+<a href="#svaparnum">Svaparnum</a>
 <a href="#padachar">padachar</a>
 <a href="#anukalpa">anukalpa</a>
 <a href="#device-class-finder">Device Class Finder</a>
@@ -104,6 +105,15 @@
 <h2><span class="no">02</span>Projects</h2>
 <div>
 <div class="cards">
+<article class="card wide" id="svaparnum">
+<div class="pic"><img src="/projects/svaparnum.jpg" alt="Svaparnum: a dark globe with arrows showing medicine moving from Europe and India along the sea lanes" width="540" height="540" loading="lazy" decoding="async"></div>
+<div class="body">
+<h3>Svaparnum</h3>
+<p>Where the world's medicine goes, and where it doesn't reach. An open map built only from public data: India by district, every other country by region, and medicine moving between countries.</p>
+<p class="res">Each district of India gets a score for where a new generic medicine store would help most.</p>
+<p class="plinks"><a href="https://falakpatel.com/svaparnum/">Open the map</a><a href="https://github.com/falakpat3l/svaparnum">Source</a><a href="/projects/svaparnum/">Details</a></p>
+</div>
+</article>
 <article class="card" id="padachar">
 <div class="pic"><img src="/projects/padachar-home.jpg" alt="padachar home screen: today's steps and four goal lines" width="432" height="960" loading="lazy" decoding="async"></div>
 <div class="body">
@@ -114,7 +124,7 @@
 </div>
 </article>
 <article class="card" id="anukalpa">
-<div class="pic"><img src="/projects/anukalpa.jpg" alt="anukalpa: searching Crocin shows Paracetamol 650 mg and other brands" width="660" height="900" loading="lazy" decoding="async"></div>
+<div class="pic"><img src="/projects/anukalpa.jpg" alt="anukalpa: searching Dolo 650 shows Paracetamol 650 mg and other brands" width="660" height="900" loading="lazy" decoding="async"></div>
 <div class="body">
 <h3>anukalpa</h3>
 <p>Type an Indian medicine brand or a salt and see the generic name to ask for, plus other brands with the same salts, in India, the US, Canada and the EU.</p>
@@ -123,10 +133,10 @@
 </div>
 </article>
 <article class="card" id="device-class-finder">
-<div class="pic"><img src="/projects/device-class.jpg" alt="Device Class Finder asking which description is closest" width="660" height="900" loading="lazy" decoding="async"></div>
+<div class="pic"><img src="/projects/device-class.jpg" alt="Device Class Finder asking what kind of device it is" width="660" height="900" loading="lazy" decoding="async"></div>
 <div class="body">
 <h3>Device Class Finder</h3>
-<p>Answer a few plain questions and see which risk class (A, B, C or D) a medical device likely falls in under India's Medical Device Rules, 2017.</p>
+<p>Answer a few plain questions and see which risk class (A, B, C or D) a medical device or lab test likely falls in under India's Medical Devices Rules, 2017.</p>
 <p class="res">Gives the reason and the licensing authority. Guidance only, not regulatory advice.</p>
 <p class="plinks"><a href="https://falakpatel.com/device-class/">Open the app</a><a href="https://github.com/falakpat3l/device-class">Source</a><a href="/projects/device-class/">Details</a></p>
 </div>
@@ -135,7 +145,6 @@
 
 <h3 class="sub" id="also-built">Also built</h3>
 <ul class="more">
-<li><a href="https://falakpatel.com/svaparnum/">Svaparnum</a> Where the world's medicine goes, and where it doesn't reach: an open map built only from public data. <a href="https://github.com/falakpat3l/svaparnum">Source</a> <span class="tag">v3.0, web</span></li>
 <li><a href="https://falakpatel.com/qr-nfc-clinical-trials/">QR and NFC in trials</a> My B.Pharm thesis app: QR labels and NFC tags for recording dosing events, offline in the browser. <a href="https://github.com/falakpat3l/qr-nfc-clinical-trials">Source</a> <span class="tag">2023</span></li>
 <li><a href="https://github.com/falakpat3l/stridemate-exoskeleton">StrideMate firmware</a> Firmware for the two ESP32 controllers and the Wi-Fi dashboard that run the exoskeleton. <span class="tag">v1.4.0, final</span></li>
 <li><a href="https://github.com/falakpat3l/exo-telemetry-tunnel">exo-telemetry-tunnel</a> A read-only live gait dashboard for StrideMate: stride time, cadence and left/right asymmetry. <span class="tag">v1.1.1, final</span></li>

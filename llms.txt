@@ -13,11 +13,11 @@ Also published as Falak Ameesh Patel (for example on his M.Tech thesis). Website
 
 ## Projects
 
+- [Svaparnum](https://falakpatel.com/projects/svaparnum/) (was aushadhi-drishti): where the world's medicine goes, and where it doesn't reach. An open map built only from public data: India by district with a score for where a new generic medicine store would help most, every other country by region, and medicine moving between countries. Map: https://falakpatel.com/svaparnum/
 - [padachar](https://falakpatel.com/projects/padachar/): an offline step and food tracker for Android with no internet permission, no account and no ads. Steps, calories, an Indian food log, a home screen widget and optional cycle tracking. In testing on Google Play. Source: https://github.com/falakpat3l/padachar
-- [anukalpa](https://falakpatel.com/projects/anukalpa/): type a medicine brand or salt and see the generic name (salts and strength) and other brands with the same salts, across over 160,000 medicines from India, the US, Canada and the EU. Free, offline, web and Android. App: https://falakpatel.com/anukalpa/
-- [Device Class Finder](https://falakpatel.com/projects/device-class/): answer a few plain questions to see a medical device's likely risk class (A, B, C or D) under India's Medical Device Rules, 2017, with the reason and the licensing authority. App: https://falakpatel.com/device-class/
+- [anukalpa](https://falakpatel.com/projects/anukalpa/): type a medicine brand or salt and see the generic name (salts and strength) and other brands with the same salts in the same type of medicine, across over 160,000 medicines from India, the US, Canada and the EU. Free, offline, web and Android. App: https://falakpatel.com/anukalpa/
+- [Device Class Finder](https://falakpatel.com/projects/device-class/): answer a few plain questions to see a medical device's or lab test's likely risk class (A, B, C or D) under India's Medical Devices Rules, 2017, with the reason, the licensing authority and the forms. App: https://falakpatel.com/device-class/
 - [StrideMate](https://falakpatel.com/stridemate/): a wearable lower-limb assistive exoskeleton, his M.Tech thesis at IIT Hyderabad (2025-26), supervised by Prof. Safvan Palathingal and Prof. Renu John. Under 4 kg, 8 to 10 N·m of assistive torque, a target price of about ₹40,000 against ₹5 to 60 lakh for imports, Class B under India's Medical Devices Rules 2017. It worked but did not reach patients. The IP is held by IIT Hyderabad.
-- [Svaparnum](https://falakpatel.com/svaparnum/) (was aushadhi-drishti): where the world's medicine goes, and where it doesn't reach. An open map built only from public data: India by district, every other country by region, and medicine moving between countries.
 - [All code on GitHub](https://github.com/falakpat3l)
 
 ## Writing

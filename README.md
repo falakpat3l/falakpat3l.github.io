@@ -1,6 +1,6 @@
 # falakpatel.com
 
-My portfolio site. No build step: GitHub Pages serves the files as they are. The home page is `index.html`, and StrideMate has its own page at `stridemate/index.html` (falakpatel.com/stridemate).
+My portfolio site. No build step: GitHub Pages serves the files as they are. The home page is `index.html`, StrideMate has its own page at `stridemate/index.html` (falakpatel.com/stridemate), and each main project has one in `projects/`.
 
 The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading and headings, IBM Plex Mono for small labels, hairline rules, and a faint grid behind the top of each page. On the home page a pulse line draws itself under my name: two heartbeats that turn into walking steps (medicine first, then the machine). The logo is the Gujarati letter ફ (pha), my initial, turned on its side. It is drawn from the Shrikhand typeface (OFL licence, in `fonts/OFL-Shrikhand.txt`), white on black. It is used only as the browser tab and home-screen icon, not on the page.
 
@@ -17,15 +17,16 @@ The look: chart paper. Cormorant Garamond, a sharp old-style serif, for reading 
 | `assets/privacy.css` | The plain style for the app privacy pages |
 | `privacy/` | Privacy policies for Pill and BP Log and dinacharya (not linked, hidden from search) |
 | `fonts/` | Cormorant Garamond and IBM Plex Mono, cut down to Latin letters (woff2), with their OFL licence files. No Google Fonts call |
-| `projects/` | Project pictures (the three project cards use `padachar-home.jpg`, `anukalpa.jpg` and `device-class.jpg`) |
+| `projects/` | One page per main project, and the pictures. The cards use `svaparnum.jpg`, `padachar-home.jpg`, `anukalpa.jpg` and `device-class.jpg`. The `share-` pictures (1200 x 630) show when a project page is shared |
 | `me.jpg` | Profile photo (square). If it is missing, the initials FP show instead |
 | `og.png` | The picture shown when the link is shared (1200 x 630) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The tab and home-screen icons (the logo) |
-| `llms.txt`, `llms-full.txt` | Plain-text versions of the site for AI assistants and AI search (ChatGPT, Claude, Gemini, Perplexity). `llms.txt` is a short summary with links; `llms-full.txt` is the text of every page, rebuilt from the pages. Update both when the site's facts change |
+| `llms.txt`, `llms-full.txt` | Plain-text versions of the site for AI assistants and AI search (ChatGPT, Claude, Gemini, Perplexity). `llms.txt` is a short summary with links; `llms-full.txt` is the text of every page, written by `python3 tools/build-llms.py`. Update both when the site's facts change |
 | `e46c5de5b1c474f21e72634b88a7b1c0.txt` | IndexNow key: lets the site tell Bing and other search engines about new or changed pages straight away. Keep it |
 | `.well-known/security.txt` | Tells people how to report a security problem with the site |
 | `robots.txt`, `sitemap.xml` | Tell search engines and AI crawlers they are welcome, and which pages the site has |
 | `tools/check-security.py` | Checks every page keeps the security rules (see Security below) |
+| `tools/build-llms.py` | Writes `llms-full.txt` from the pages |
 | `CNAME` | Points the site at falakpatel.com. Don't change it |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
 
@@ -37,7 +38,7 @@ Two themes: **light** (cool clinic white with teal) and **dark** (near-black wit
 
 **Edit text.** Change it in `index.html`, then preview.
 
-**Add a project.** For a main project, copy one of the three `<article class="card">` blocks in the Projects section and put its picture in `projects/`. For anything smaller, add one line to the "Also built" list.
+**Add a project.** For a main project, copy one of the `<article class="card">` blocks in the Projects section (the first one, `card wide`, takes the whole row) and put its picture in `projects/`. For anything smaller, add one line to the "Also built" list.
 
 **Change the look.** Edit `assets/site.css`. Never put `<style>`, `style="..."`, `<script>` code or `onclick="..."` into a page: the security policy blocks them. Put styles in the CSS file and scripts in `assets/site.js`.
 

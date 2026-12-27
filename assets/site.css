@@ -177,14 +177,19 @@ ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:12px;hei
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 56px;counter-reset:card}
 .card{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--raise);transition:border-color .2s,transform .2s;counter-increment:card}
 .card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.card .pic{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);
+.card .pic{position:relative;flex:none;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);
 background-color:var(--surface);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:20px 20px}
 .card .pic::before{content:"P-0" counter(card);position:absolute;left:12px;top:10px;font:14px "Plex Mono",monospace;letter-spacing:.1em;color:var(--muted)}
-.card .pic img{height:84%;width:auto;max-width:88%;object-fit:contain;display:block;border-radius:10px;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
+.card .pic img{position:absolute;inset:0;margin:auto;max-height:84%;max-width:88%;width:auto;height:auto;display:block;border-radius:10px;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
 .card .body{padding:18px 20px 8px;display:flex;flex-direction:column;flex:1}
 .card h3{font-weight:600;font-size:34.5px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
 .card p{font-size:21.5px;line-height:1.45;margin:0 0 10px}
 .card .res{font-size:19.5px;color:var(--muted);margin-top:auto}
+/* The first project: one wide card across the row, picture on the left. */
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .pic{width:46%;aspect-ratio:auto;min-height:380px;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .body{justify-content:center;padding:28px 36px}
+.card.wide .res{margin-top:0}
 .plinks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .plinks a{font-size:15px;text-decoration:none;border:1px solid var(--line2);border-radius:6px;padding:5px 12px;color:var(--fg)}
 .plinks a:hover{border-color:var(--accent);color:var(--accent);background:var(--hover)}
@@ -282,13 +287,18 @@ ul.more{margin-left:auto;margin-right:auto}
   .hero{padding:56px 0 48px}
   .sec{padding:64px 0 28px}
   .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .card:last-child{grid-column:1/-1}
+  .card:last-child .pic{aspect-ratio:16/9}
 }
 @media (max-width:720px){
   .links{display:none}
   .menu{display:inline-flex}
   .drawer-in{grid-template-columns:1fr}
   .cards{grid-template-columns:minmax(0,1fr)}
-  .card .pic{aspect-ratio:16/11}
+  .card .pic,.card:last-child .pic{aspect-ratio:16/11}
+  .card.wide{flex-direction:column}
+  .card.wide .pic{width:auto;min-height:0;aspect-ratio:16/11;border-right:0;border-bottom:1px solid var(--line)}
+  .card.wide .body{padding:18px 20px 8px}
   .creds{grid-template-columns:minmax(0,1fr)}
   .creds>div{padding:12px 0}
   .creds>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
